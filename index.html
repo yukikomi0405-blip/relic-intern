@@ -1,31 +1,18 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>まごのお祝い帳</title>
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-  <header class="site-header">
-    <h1 class="site-title" role="link" tabindex="0">まごのお祝い帳</h1>
-    <div class="font-size" role="group" aria-label="文字の大きさ">
-      <span class="font-size-label">文字の大きさ</span>
-      <button type="button" class="font-btn is-active" data-size="normal" aria-pressed="true">ふつう</button>
-      <button type="button" class="font-btn" data-size="large" aria-pressed="false">大きく</button>
-    </div>
-  </header>
-
-  <main id="app" class="app" aria-live="polite">
-    <!-- 画面は js/app.js で切りかえます -->
-  </main>
-
-  <noscript>
-    <p class="noscript">このページを使うには、JavaScript を有効にしてください。</p>
-  </noscript>
-
-  <script src="js/dates.js"></script>
-  <script src="js/school.js"></script>
-  <script src="js/app.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#FBF8F3" />
+    <meta name="description" content="お孫さんの学校生活に合わせて、話すきっかけと応援の贈り物をご提案します。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet" />
+    <title>まごのお祝い帳</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+/* 色と文字（シニア向け：大きめの文字、はっきりした色） */
+@theme {
+  --color-washi: #fbf8f3;      /* 背景：生成り */
+  --color-paper: #ffffff;
+  --color-shu: #b3401c;        /* メイン：朱色（白い文字とのコントラスト比 5.7） */
+  --color-shu-dark: #8c3014;
+  --color-shu-soft: #fff1e6;
+  --color-sumi: #222222;       /* 文字：墨色 */
+  --color-muted: #555555;
+  --color-line-border: #d9cfc3;
+  --color-line-green: #06c755; /* LINE の緑 */
+  --color-line-text: #08311a;
+  --color-kin: #c99a2e;        /* お祝いの金色（飾り用） */
+  --color-wakaba: #0b5d2a;     /* 若草色（お金のかからない応援） */
+  --color-danger: #b00020;
+  --font-sans: "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Meiryo", sans-serif;
+}
+
+/* 文字の大きさ：ふつう 20px、大きく 24px。rem で作っているので、全体がいっしょに大きくなる */
+html { font-size: 20px; }
+html.text-large { font-size: 24px; }
+
+body {
+  margin: 0;
+  background-color: var(--color-washi);
+  color: var(--color-sumi);
+  font-family: var(--font-sans);
+  line-height: 1.8;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* お祝いの水引をイメージした、細い2本線 */
+.mizuhiki {
+  background-image:
+    linear-gradient(var(--color-shu), var(--color-shu)),
+    linear-gradient(var(--color-kin), var(--color-kin));
+  background-size: 100% 3px, 100% 2px;
+  background-position: 0 0, 0 6px;
+  background-repeat: no-repeat;
+}
+
+:focus-visible {
+  outline: 4px solid #1a5fb4;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(-0.5rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 応援の贈り物カードが、ふわっと順に出てくる（わくわく感） */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(0.75rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise-in { animation: rise-in 0.35s ease-out both; }

@@ -1,33 +1,9 @@
-// 学年の計算と、時期ごとの「聞いてみること」「応援の贈り物」
-var D = typeof module !== "undefined" ? require("./dates.js") : window;
+// 話題と応援の贈り物のデータ（DB には入れない）
+// 話題を増やすときは TOPICS に足す。贈り物は必ず3つで、
+// 「贈り物（item）」「お金＋ひとこと（cash）」「お金のかからない応援（free）」を1つずつにする
+import type { Grade, MemoCategory, Topic } from '@/types'
 
-// ---- 学年 ----
-
-// 小学校に入学する年
-// 4月2日〜12月31日生まれは「生まれ年 + 7」、1月1日〜4月1日生まれ（早生まれ）は「生まれ年 + 6」
-function elementaryEntryYear(birthday) {
-  var b = D.parseDate(birthday);
-  var m = b.getMonth() + 1;
-  var d = b.getDate();
-  var early = m < 4 || (m === 4 && d === 1);
-  return b.getFullYear() + (early ? 6 : 7);
-}
-
-// 戻り値: { key: "j2", stage: "j", label: "中学2年生", short: "中2" }
-// stage: pre（小学校入学前）/ e（小学生）/ j（中学生）/ h（高校生）/ u（大学生など）/ adult（それ以降）
-function gradeOf(birthday, today) {
-  var schoolYear = today.getMonth() + 1 >= 4 ? today.getFullYear() : today.getFullYear() - 1;
-  var n = schoolYear - elementaryEntryYear(birthday) + 1; // 小1 = 1
-  if (n <= 0) return { key: "pre", stage: "pre", label: "小学校入学前", short: "入学前" };
-  if (n <= 6) return { key: "e" + n, stage: "e", label: "小学" + n + "年生", short: "小" + n };
-  if (n <= 9) return { key: "j" + (n - 6), stage: "j", label: "中学" + (n - 6) + "年生", short: "中" + (n - 6) };
-  if (n <= 12) return { key: "h" + (n - 9), stage: "h", label: "高校" + (n - 9) + "年生", short: "高" + (n - 9) };
-  if (n <= 16) return { key: "u" + (n - 12), stage: "u", label: "大学" + (n - 12) + "年生ごろ", short: "大" + (n - 12) + "ごろ" };
-  return { key: "adult", stage: "adult", label: "社会人ごろ", short: "社会人ごろ" };
-}
-
-// ---- メモの種類 ----
-var MEMO_CATEGORIES = [
+export const MEMO_CATEGORIES: { value: MemoCategory; label: string; example: string }[] = [
   { value: "club", label: "部活・スポーツ", example: "例：バスケ部に入った" },
   { value: "lesson", label: "習いごと", example: "例：ピアノの発表会がある" },
   { value: "study", label: "勉強・受験", example: "例：英検を受けるらしい" },
@@ -35,18 +11,12 @@ var MEMO_CATEGORIES = [
   { value: "event", label: "学校の行事", example: "例：文化祭で劇をする" },
   { value: "friends", label: "友だち", example: "例：仲のいい子ができた" },
   { value: "other", label: "その他", example: "例：背が伸びたらしい" }
-];
+]
 
-function categoryLabel(value) {
-  var c = MEMO_CATEGORIES.filter(function (x) { return x.value === value; })[0];
-  return c ? c.label : "";
-}
-
-// ---- 時期ごとの話題 ----
 // months: 出す月 / grades: 出す学年（"j3" のような学年か、"j" のような区分）
-// priority: 大きいほど優先 / memoCategory: この種類のメモがあれば優先し、話題に使う
-// gifts: 3つ。type は free（お金のかからない応援）/ cash（現金＋ひとこと）/ item（品物。手配代行できる）
-var TOPICS = [
+// priority: 大きいほど優先 / memoCategory: この種類のメモがあれば優先する
+// questions: 後回しにした「聞いてみること」用のデータ（今は画面に出さない）
+export const TOPICS: Topic[] = [
   {
     id: "exam", months: [1, 2], grades: ["j3", "h3"], priority: 9, memoCategory: "study",
     title: "受験本番の時期です",
@@ -54,7 +24,7 @@ var TOPICS = [
     questions: ["寒いけど、体調はどう？", "ちゃんと眠れている？", "終わったら何をしたい？"],
     gifts: [
       { type: "item", name: "合格祈願のお守り", price: "1,000円くらい", message: "いつも応援しているよ。体に気をつけてね。" },
-      { type: "item", name: "カイロ・あたたかい飲み物のセット", price: "2,000円くらい", message: "試験の日はあたたかくしてね。" },
+      { type: "cash", name: "試験の日のお昼代（ひとことを添えて）", price: "1,000〜2,000円くらい", message: "試験の日は、好きなものを食べてね。" },
       { type: "free", name: "「終わったらごちそうするね」と約束する", price: null, message: "試験が終わったら、好きなものを食べに行こうね。" }
     ]
   },
@@ -131,7 +101,7 @@ var TOPICS = [
     questions: ["運動会では何に出るの？", "練習はたいへん？", "かけっこは何番だった？"],
     gifts: [
       { type: "item", name: "新しい運動ぐつ", price: "3,000〜5,000円くらい", message: "運動会、がんばってね。" },
-      { type: "item", name: "好きなお菓子の詰め合わせ", price: "2,000円くらい", message: "運動会おつかれさま。" },
+      { type: "cash", name: "おこづかい（ひとことを添えて）", price: "1,000〜2,000円くらい", message: "運動会おつかれさま。よくがんばったね。" },
       { type: "free", name: "見に行けるか、親御さんに聞いてみる", price: null, message: "運動会、見に行けたらいいな。" }
     ]
   },
@@ -175,7 +145,7 @@ var TOPICS = [
     questions: ["夏休みの宿題は進んでる？", "自由研究は何にするの？", "どこかへ出かける予定はある？"],
     gifts: [
       { type: "item", name: "自由研究に使える図鑑・実験キット", price: "2,000〜4,000円くらい", message: "自由研究、何にするか教えてね。" },
-      { type: "item", name: "図書カード", price: "2,000円くらい", message: "夏休みに好きな本を読んでね。" },
+      { type: "cash", name: "おこづかい（ひとことを添えて）", price: "2,000円くらい", message: "夏休みに楽しいことに使ってね。" },
       { type: "free", name: "遊びに来たら、いっしょに出かける約束をする", price: null, message: "夏休みに遊びにおいで。いっしょに出かけよう。" }
     ]
   },
@@ -212,10 +182,10 @@ var TOPICS = [
       { type: "free", name: "春休みにいっしょに出かける約束をする", price: null, message: "春休みに会えたら、いっしょに出かけよう。" }
     ]
   }
-];
+]
 
-// どの時期にも当てはまらないときの話題
-var DEFAULT_TOPIC = {
+/** どの時期にも当てはまらないときの話題 */
+export const DEFAULT_TOPIC: Topic = {
   id: "default", months: [], grades: [], priority: 0,
   title: "最近どうしているか、聞いてみませんか",
   note: "",
@@ -225,95 +195,27 @@ var DEFAULT_TOPIC = {
     { type: "cash", name: "おこづかい（ひとことを添えて）", price: "3,000円くらい", message: "好きなことに使ってね。" },
     { type: "free", name: "電話で「最近どう？」と聞く", price: null, message: "元気にしてる？ 今度話を聞かせてね。" }
   ]
-};
+}
 
-// 誕生日が近いときの話題（学年で中身を少し変える）
-function birthdayTopic(bd, grade) {
-  var young = grade.stage === "pre" || grade.stage === "e";
+/** 誕生日が近いときの話題（学年で中身を少し変える） */
+export function birthdayTopic(age: number, grade: Grade): Topic {
+  const young = grade.stage === 'pre' || grade.stage === 'e'
   return {
-    id: "birthday", months: [], grades: [], priority: 10,
-    title: "もうすぐ" + bd.age + "歳のお誕生日です",
-    note: "",
+    id: 'birthday',
+    months: [],
+    grades: [],
+    priority: 10,
+    title: `もうすぐ${age}歳のお誕生日です`,
+    note: '',
     questions: young
-      ? ["誕生日に欲しいものはある？", "誕生日はどうやってお祝いするの？", "最近楽しいことは何？"]
-      : ["誕生日はどう過ごすの？", "最近ハマっていることは？", "今、欲しいものはある？"],
+      ? ['誕生日に欲しいものはある？', '誕生日はどうやってお祝いするの？', '最近楽しいことは何？']
+      : ['誕生日はどう過ごすの？', '最近ハマっていることは？', '今、欲しいものはある？'],
     gifts: [
       young
-        ? { type: "item", name: "好きなことに合わせた本・おもちゃ", price: "3,000〜5,000円くらい", message: bd.age + "歳のお誕生日おめでとう。" }
-        : { type: "item", name: "図書カード・ギフトカード", price: "3,000〜5,000円くらい", message: bd.age + "歳のお誕生日おめでとう。" },
-      { type: "cash", name: "お祝い（ひとことを添えて）", price: "5,000円くらい", message: bd.age + "歳おめでとう。好きなことに使ってね。" },
-      { type: "free", name: "誕生日の当日に電話する", price: null, message: "お誕生日おめでとう。元気な声が聞けてうれしいよ。" }
+        ? { type: 'item', name: '好きなことに合わせた本・おもちゃ', price: '3,000〜5,000円くらい', message: `${age}歳のお誕生日おめでとう。` }
+        : { type: 'item', name: '図書カード・ギフトカード', price: '3,000〜5,000円くらい', message: `${age}歳のお誕生日おめでとう。` },
+      { type: 'cash', name: 'お祝い（ひとことを添えて）', price: '5,000円くらい', message: `${age}歳おめでとう。好きなことに使ってね。` },
+      { type: 'free', name: '誕生日の当日に電話する', price: null, message: 'お誕生日おめでとう。元気な声が聞けてうれしいよ。' },
     ],
-    date: bd.date
-  };
-}
-
-function matchesGrade(topic, grade) {
-  return topic.grades.indexOf(grade.key) !== -1 || topic.grades.indexOf(grade.stage) !== -1;
-}
-
-// 一番新しいメモ（category を指定すれば、その種類だけ）
-function latestMemo(memos, category) {
-  var list = (memos || []).filter(function (m) { return !category || m.category === category; });
-  list.sort(function (a, b) { return a.date < b.date ? 1 : -1; });
-  return list[0] || null;
-}
-
-// 今の話題を1つ選ぶ
-// 戻り値: { topic, grade, memo }。memo は話題に使うメモ（なければ null）
-var BIRTHDAY_DAYS = 21; // 誕生日のこの日数前から、誕生日の話題を出す
-var MEMO_DAYS = 180;    // これより古いメモは使わない
-
-function pickTopic(child, today, memos) {
-  var grade = gradeOf(child.birthday, today);
-  var bd = D.nextBirthday(child.birthday, today);
-  var month = today.getMonth() + 1;
-  var recent = (memos || []).filter(function (m) {
-    return D.daysBetween(D.parseDate(m.date), today) <= MEMO_DAYS;
-  });
-
-  var topic;
-  if (bd.daysLeft <= BIRTHDAY_DAYS) {
-    topic = birthdayTopic(bd, grade);
-  } else {
-    var best = null;
-    var bestScore = -1;
-    TOPICS.forEach(function (t) {
-      if (t.months.indexOf(month) === -1 || !matchesGrade(t, grade)) return;
-      var score = t.priority + (t.memoCategory && latestMemo(recent, t.memoCategory) ? 2 : 0);
-      if (score > bestScore) { best = t; bestScore = score; }
-    });
-    topic = best || DEFAULT_TOPIC;
   }
-
-  var memo = (topic.memoCategory && latestMemo(recent, topic.memoCategory)) || latestMemo(recent);
-  return { topic: topic, grade: grade, memo: memo };
-}
-
-// 聞いてみること（メモがあれば、その続きを一番上に）
-function questionsFor(picked) {
-  var list = picked.topic.questions.slice();
-  if (picked.memo && picked.memo.text) list.unshift("「" + picked.memo.text + "」は、その後どう？");
-  return list;
-}
-
-// ---- LINE ----
-function lineShareUrl(text) {
-  return "https://line.me/R/share?text=" + encodeURIComponent(text);
-}
-
-if (typeof module !== "undefined") {
-  module.exports = {
-    elementaryEntryYear: elementaryEntryYear,
-    gradeOf: gradeOf,
-    MEMO_CATEGORIES: MEMO_CATEGORIES,
-    categoryLabel: categoryLabel,
-    TOPICS: TOPICS,
-    DEFAULT_TOPIC: DEFAULT_TOPIC,
-    birthdayTopic: birthdayTopic,
-    latestMemo: latestMemo,
-    pickTopic: pickTopic,
-    questionsFor: questionsFor,
-    lineShareUrl: lineShareUrl
-  };
 }
