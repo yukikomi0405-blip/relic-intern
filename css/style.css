@@ -34,7 +34,7 @@ body {
   background: var(--card);
   border-bottom: 2px solid var(--border);
 }
-.site-title { margin: 0; font-size: 1.4rem; color: var(--primary); }
+.site-title { margin: 0; font-size: 1.4rem; color: var(--primary); cursor: pointer; }
 
 .font-size { display: flex; align-items: center; gap: 0.4rem; }
 .font-size-label { font-size: 0.85rem; color: var(--muted); white-space: nowrap; }
@@ -160,6 +160,55 @@ button:focus-visible { outline: 4px solid var(--focus); outline-offset: 3px; }
 
 .noscript { padding: 1rem; font-size: 1.2rem; }
 
+/* ホーム */
+.h-small { font-size: 1.15rem; }
+.events, .children, .pr-list { list-style: none; padding: 0; margin: 0 0 1rem; }
+.event { border: 2px solid var(--border); border-radius: 12px; padding: 0.75rem 1rem; margin-bottom: 0.75rem; }
+.event.is-soon { border-color: var(--primary); background: var(--accent-bg); }
+.event p { margin: 0 0 0.3rem; }
+.event-date { color: var(--muted); }
+.event-date strong { color: var(--primary-dark); }
+.event-title { font-size: 1.15rem; font-weight: bold; }
+.event-alert { color: var(--primary-dark); font-weight: bold; }
+.event .btn { margin-top: 0.4rem; width: 100%; }
+.calendar-box .note { margin: 0 0 0.4rem; }
+.child { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+.child-name { font-weight: bold; font-size: 1.1rem; flex: 1; }
+.child-age { color: var(--muted); }
+.children + .btn { width: 100%; }
+.btn-small { min-height: 48px; padding: 0.3rem 1rem; }
+.privacy { text-align: center; }
+.context { font-weight: bold; color: var(--primary-dark); margin: 0 0 0.5rem; }
+
+/* 登録フォーム */
+.field-label { display: block; font-weight: bold; margin: 1rem 0 0.4rem; }
+.text-input, .select {
+  min-height: 56px;
+  font-size: 1.1rem;
+  padding: 0.4rem 0.75rem;
+  border: 2px solid var(--muted);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--text);
+}
+.text-input { width: 100%; }
+.date-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.date-row .select { flex: 1 1 6rem; }
+.options-compact { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.options-compact .option { min-height: 56px; }
+.error { color: #b00020; font-weight: bold; min-height: 1.8em; margin: 0.75rem 0 0; }
+.btn-danger { background: #fff; color: #b00020; border-color: #b00020; }
+.text-input:focus-visible, .select:focus-visible, a:focus-visible { outline: 4px solid var(--focus); outline-offset: 2px; }
+
+/* 結果の操作 */
+.actions { display: flex; flex-direction: column; gap: 0.6rem; }
+.actions .btn { width: 100%; text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center; }
+.btn-line { background: #06c755; color: #08311a; }
+.shop-links { display: flex; gap: 0.6rem; }
+.shop-links .btn { flex: 1; }
+.pr { border-style: dashed; }
+.pr-label { display: inline-block; padding: 0 0.5rem; margin-right: 0.3rem; border: 2px solid var(--muted); border-radius: 6px; font-size: 0.9rem; }
+
 @media (max-width: 480px) {
   .app { padding: 0.75rem; }
   .card { padding: 1rem; }
@@ -169,7 +218,7 @@ button:focus-visible { outline: 4px solid var(--focus); outline-offset: 3px; }
 }
 
 @media print {
-  .site-header, .no-print { display: none; }
+  .site-header, .no-print, .privacy { display: none; }
   body { background: #fff; }
   .card { border: 1px solid #000; }
 }

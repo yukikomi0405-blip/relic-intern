@@ -25,6 +25,7 @@ var QUESTIONS = [
       { value: "christmas", label: "クリスマス" },
       { value: "newyear", label: "お正月" },
       { value: "seasonal", label: "ひな祭り・こどもの日" },
+      { value: "shichigosan", label: "七五三" },
       { value: "school", label: "入園・入学・進学" },
       { value: "graduation", label: "卒業" },
       { value: "adult", label: "成人" },
@@ -93,6 +94,7 @@ function recommend(gifts, answers, limit) {
 
   var results = [];
   gifts.forEach(function (gift) {
+    if (gift.sponsored) return; // PR は順位に混ぜない
     if (!overlaps(gift.age, ageRange)) return;
     if (!overlaps(gift.price, budget)) return;
     if (gift.onlyFor && gift.onlyFor.indexOf(answers.occasion) === -1) return;
@@ -133,6 +135,18 @@ function recommend(gifts, answers, limit) {
   return results.slice(0, limit);
 }
 
+// 企業の掲載（PR）のうち、年齢・予算・機会が合うもの
+function sponsoredFor(gifts, answers) {
+  var ageRange = parseRange(answers.age);
+  var budget = parseRange(answers.budget);
+  return gifts.filter(function (g) {
+    return g.sponsored &&
+      overlaps(g.age, ageRange) &&
+      overlaps(g.price, budget) &&
+      (g.occasions.length === 0 || g.occasions.indexOf(answers.occasion) !== -1);
+  });
+}
+
 function formatPrice(range) {
   function yen(n) {
     if (n >= 10000 && n % 10000 === 0) return n / 10000 + "万円";
@@ -145,6 +159,7 @@ if (typeof module !== "undefined") {
   module.exports = {
     QUESTIONS: QUESTIONS,
     recommend: recommend,
+    sponsoredFor: sponsoredFor,
     parseRange: parseRange,
     formatPrice: formatPrice
   };
