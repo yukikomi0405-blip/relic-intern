@@ -17,7 +17,7 @@ export function Layout() {
       <header className="border-b-2 border-line-border bg-paper">
         <div className="mx-auto flex max-w-xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3">
           <Link to="/" className="text-xl font-bold text-shu no-underline">
-            まごのお祝い帳
+            まごエール
           </Link>
           <div className="flex items-center gap-2" role="group" aria-label="文字の大きさ">
             <span className="whitespace-nowrap text-sm text-muted">文字</span>
