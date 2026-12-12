@@ -95,7 +95,10 @@ export function Gifts() {
           <Button asChild variant="secondary" className="w-full">
             <Link to={`/grandchild/${child.id}/record`}>
               <NotebookPen aria-hidden />
-              電話や贈り物を記録する
+              <span>
+                <span className="inline-block">電話や贈り物を</span>
+                <span className="inline-block">記録する</span>
+              </span>
             </Link>
           </Button>
         </div>
