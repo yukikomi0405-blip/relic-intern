@@ -209,6 +209,28 @@ button:focus-visible { outline: 4px solid var(--focus); outline-offset: 3px; }
 .pr { border-style: dashed; }
 .pr-label { display: inline-block; padding: 0 0.5rem; margin-right: 0.3rem; border: 2px solid var(--muted); border-radius: 6px; font-size: 0.9rem; }
 
+/* 孫ごとのカード */
+.child-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.child-head .child-name { margin: 0; flex: none; }
+.child-grade { font-size: 1rem; font-weight: normal; color: var(--muted); }
+.topic-title { font-size: 1.25rem; font-weight: bold; color: var(--primary-dark); margin: 0.75rem 0 0.25rem; }
+.memo-line { background: var(--accent-bg); border-radius: 10px; padding: 0.5rem 0.9rem; margin: 0.5rem 0 0.75rem; }
+.child-card .actions { margin-top: 0.75rem; }
+.btn-wide { width: 100%; }
+.grade-hint { font-weight: bold; color: var(--primary-dark); margin: 0.5rem 0 0; min-height: 1.8em; }
+.question-list { padding-left: 1.4rem; margin: 0 0 1rem; }
+.question-list li { font-size: 1.2rem; font-weight: bold; margin-bottom: 0.6rem; }
+.hint { margin: 0.5rem 0 0.75rem; }
+.gift-type { display: inline-block; margin: 0; padding: 0 0.7rem; font-size: 0.9rem; font-weight: bold; border-radius: 6px; }
+.type-item { color: #fff; background: var(--primary); }
+.type-cash { color: var(--primary-dark); border: 2px solid var(--primary); }
+.type-free { color: #0b5d2a; border: 2px solid #0b5d2a; }
+.trial { font-weight: bold; color: #b00020; }
+.past-memos { list-style: none; padding: 0; margin: 0; }
+.past-memos li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+.past-date { color: var(--muted); font-size: 0.9rem; }
+.past-text { flex: 1 1 10rem; }
+
 @media (max-width: 480px) {
   .app { padding: 0.75rem; }
   .card { padding: 1rem; }
