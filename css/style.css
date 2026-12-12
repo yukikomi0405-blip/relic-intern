@@ -1,0 +1,175 @@
+/* シニアの方が読みやすいように、大きめの文字・はっきりした色・広いボタンにしています */
+:root {
+  --bg: #fbf8f3;
+  --card: #ffffff;
+  --text: #222222;
+  --muted: #555555;
+  --primary: #b3401c;      /* 白い文字とのコントラスト比 4.5 以上 */
+  --primary-dark: #8c3014;
+  --accent-bg: #fff3e6;
+  --border: #d9cfc3;
+  --focus: #1a5fb4;
+  font-size: 20px;
+}
+html.text-large { font-size: 24px; }
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "BIZ UDPGothic", "Meiryo", sans-serif;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--card);
+  border-bottom: 2px solid var(--border);
+}
+.site-title { margin: 0; font-size: 1.4rem; color: var(--primary); }
+
+.font-size { display: flex; align-items: center; gap: 0.4rem; }
+.font-size-label { font-size: 0.85rem; color: var(--muted); white-space: nowrap; }
+.font-btn {
+  min-height: 48px;
+  padding: 0.25rem 0.9rem;
+  font-size: 0.9rem;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.font-btn.is-active { border-color: var(--primary); background: var(--accent-bg); font-weight: bold; }
+
+.app { max-width: 760px; margin: 0 auto; padding: 1.25rem; }
+
+.card {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 1.25rem 1.4rem;
+  margin-bottom: 1.25rem;
+}
+h2 { font-size: 1.35rem; margin: 0 0 0.75rem; line-height: 1.5; }
+h3 { font-size: 1.2rem; margin: 0.25rem 0 0.5rem; }
+h2:focus { outline: none; }
+.note { color: var(--muted); margin-top: -0.25rem; }
+
+.intro-list { padding-left: 1.4rem; margin: 0 0 1.25rem; }
+
+/* ボタン */
+.btn {
+  min-height: 56px;
+  padding: 0.6rem 1.4rem;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 12px;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-secondary { background: var(--card); color: var(--text); border-color: var(--muted); }
+.btn-big { width: 100%; min-height: 68px; font-size: 1.2rem; }
+
+button:focus-visible { outline: 4px solid var(--focus); outline-offset: 3px; }
+
+/* 進みぐあい */
+.progress { margin-bottom: 1rem; }
+.progress-text { margin: 0 0 0.3rem; font-weight: bold; }
+.progress-bar { height: 14px; background: #e8e0d6; border-radius: 7px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--primary); }
+
+/* 選択肢 */
+.question { font-size: 1.5rem; }
+.options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.75rem;
+}
+.option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 72px;
+  padding: 0.8rem 1rem;
+  text-align: left;
+  font-size: 1.1rem;
+  color: var(--text);
+  background: var(--card);
+  border: 3px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+}
+.option:hover { border-color: var(--primary); }
+.option.is-selected { border-color: var(--primary); background: var(--accent-bg); }
+.option-label { font-weight: bold; }
+.option-sub { font-size: 0.9rem; color: var(--muted); }
+.option-check { font-size: 0.85rem; color: var(--primary); font-weight: bold; }
+
+.nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; margin-bottom: 1.5rem; }
+
+/* 結果 */
+.summary-text { margin: 0; color: var(--muted); }
+.results { list-style: none; padding: 0; margin: 0; }
+.rank {
+  display: inline-block;
+  margin: 0;
+  padding: 0 0.7rem;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #fff;
+  background: var(--primary);
+  border-radius: 6px;
+}
+.price { margin: 0; font-weight: bold; }
+.tags { list-style: none; padding: 0; margin: 0.5rem 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.tags li {
+  font-size: 0.85rem;
+  padding: 0 0.6rem;
+  border: 1px solid var(--primary);
+  border-radius: 999px;
+  color: var(--primary-dark);
+}
+.tip, .message-box {
+  background: var(--accent-bg);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  margin: 0.75rem 0 1rem;
+}
+.tip p, .message-box p { margin: 0; }
+.tip-title { font-weight: bold; }
+.message { font-size: 1.15rem; }
+
+.advice ul { padding-left: 1.4rem; margin: 0; }
+
+/* メモ */
+.memo-list { display: grid; grid-template-columns: max-content 1fr; gap: 0.5rem 1rem; margin: 0 0 1rem; }
+.memo-list dt { font-weight: bold; color: var(--muted); }
+.memo-list dd { margin: 0; font-size: 1.15rem; font-weight: bold; }
+
+.noscript { padding: 1rem; font-size: 1.2rem; }
+
+@media (max-width: 480px) {
+  .app { padding: 0.75rem; }
+  .card { padding: 1rem; }
+  .nav .btn { flex: 1 1 100%; }
+  .memo-list { grid-template-columns: 1fr; gap: 0 1rem; }
+  .memo-list dd { margin-bottom: 0.5rem; }
+}
+
+@media print {
+  .site-header, .no-print { display: none; }
+  body { background: #fff; }
+  .card { border: 1px solid #000; }
+}
